@@ -7,6 +7,12 @@ terraform {
       version = "~> 5.2"
     }
   }
+backend "azurerm" {
+    resource_group_name  = "RG-Terraform-Lab"
+    storage_account_name = "tfstatestorage11001"
+    container_name       = "tfstate"
+    key                  = "kv_terraform.tfstate"
+  }
 }
 
 provider "azurerm" {
