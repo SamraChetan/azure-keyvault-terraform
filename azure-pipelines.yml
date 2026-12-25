@@ -1,0 +1,41 @@
+
+trigger:
+ branches:
+   include:
+     - main
+     - features/*
+
+  
+pool: samraagent
+
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: Devops_pipeline1/Final_Templates
+      ref: refs/heads/main
+
+parameters:
+  - name: dev
+    displayName: "Development"
+    type: boolean
+    default: true
+
+  - name: prod
+    displayName: "Production"
+    type: boolean
+    default: false
+
+variables:
+  - group: New variable group 23-Dec
+
+stages:
+  - stage: init
+    displayName: "Terraform init"
+    jobs:
+      - job: init
+        steps:
+          - template: terraform-init.yml@templates
+          - template: terraform-validate.yml@templates
+          - template: terraform-plan.yml@templates
+          
